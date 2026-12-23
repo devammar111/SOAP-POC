@@ -1,0 +1,12 @@
+# Expected HTTP 500. See the adjacent response XML.
+POST {{baseUrl}}/soap/v1/AccountService.svc HTTP/1.1
+Content-Type: text/xml; charset=utf-8
+SOAPAction: "urn:accounting:accounts:v1/GetAccounts"
+X-Correlation-ID: example-anonymous
+
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:m="urn:accounting:accounts:v1"
+    xmlns:d="urn:accounting:types:v1">
+  <s:Body>
+    <m:GetAccounts><m:request/></m:GetAccounts>
+  </s:Body>
+</s:Envelope>

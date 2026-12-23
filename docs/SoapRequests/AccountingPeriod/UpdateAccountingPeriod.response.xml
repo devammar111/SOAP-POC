@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:m="urn:accounting:periods:v1"
+    xmlns:d="urn:accounting:types:v1" xmlns:i="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:a="http://schemas.microsoft.com/2003/10/Serialization/Arrays">
+  <s:Body>
+    <m:UpdateAccountingPeriodResponse>
+      <m:UpdateAccountingPeriodResult>
+        <d:Id>22222222-2222-4222-8222-000000000012</d:Id>
+        <d:OrganizationId>11111111-1111-4111-8111-111111111111</d:OrganizationId>
+        <d:Name>FY 2026</d:Name>
+        <d:StartDate>2026-01-01</d:StartDate>
+        <d:EndDate>2026-12-31</d:EndDate>
+        <d:IsClosed>true</d:IsClosed>
+      </m:UpdateAccountingPeriodResult>
+    </m:UpdateAccountingPeriodResponse>
+  </s:Body>
+</s:Envelope>

@@ -1,0 +1,35 @@
+.groupToggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  min-height: 30px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.groupToggle:hover {
+  color: white;
+}
+
+.groupToggle svg {
+  flex: none;
+}
+
+.groupLinks[data-closed="true"] {
+  display: none;
+}
+
+@media (width > 760px) {
+  :global(.workspace.collapsed) .groupLinks[data-closed="true"] {
+    display: block;
+  }
+}

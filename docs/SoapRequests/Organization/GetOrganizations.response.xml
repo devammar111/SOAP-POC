@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:m="urn:accounting:organizations:v1"
+    xmlns:d="urn:accounting:types:v1" xmlns:i="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:a="http://schemas.microsoft.com/2003/10/Serialization/Arrays">
+  <s:Body>
+    <m:GetOrganizationsResponse>
+      <m:GetOrganizationsResult>
+        <d:Items>
+          <d:OrganizationView>
+            <d:Id>11111111-1111-4111-8111-111111111111</d:Id>
+            <d:Name>Sample Company</d:Name>
+          </d:OrganizationView>
+        </d:Items>
+        <d:Page>1</d:Page>
+        <d:PageSize>50</d:PageSize>
+        <d:TotalCount>1</d:TotalCount>
+      </m:GetOrganizationsResult>
+    </m:GetOrganizationsResponse>
+  </s:Body>
+</s:Envelope>

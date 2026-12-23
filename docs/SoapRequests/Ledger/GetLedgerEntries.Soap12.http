@@ -1,0 +1,22 @@
+# Expected HTTP 200. See GetLedgerEntries.Soap12.response.xml.
+POST {{baseUrl}}/soap/v1/LedgerService12.svc HTTP/1.1
+Content-Type: application/soap+xml; charset=utf-8; action="urn:accounting:ledger:v1/GetLedgerEntries"
+Authorization: Bearer {{accessToken}}
+
+<s:Envelope xmlns:s="http://www.w3.org/2003/05/soap-envelope"
+    xmlns:wsa="http://www.w3.org/2005/08/addressing"
+    xmlns:m="urn:accounting:ledger:v1" xmlns:d="urn:accounting:types:v1">
+  <s:Header>
+    <wsa:Action s:mustUnderstand="1">urn:accounting:ledger:v1/GetLedgerEntries</wsa:Action>
+    <wsa:MessageID>urn:uuid:0ec4882c-2a1d-4fa2-874f-db7534622e3f</wsa:MessageID>
+    <wsa:To s:mustUnderstand="1">{{baseUrl}}/soap/v1/LedgerService12.svc</wsa:To>
+  </s:Header>
+  <s:Body>
+    <m:GetLedgerEntries>
+      <m:request>
+        <d:Page>1</d:Page>
+        <d:PageSize>50</d:PageSize>
+      </m:request>
+    </m:GetLedgerEntries>
+  </s:Body>
+</s:Envelope>

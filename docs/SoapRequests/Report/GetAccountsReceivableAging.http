@@ -1,0 +1,17 @@
+# Expected HTTP 200 response in GetAccountsReceivableAging.response.xml
+POST {{baseUrl}}/soap/v1/ReportService.svc HTTP/1.1
+Content-Type: text/xml; charset=utf-8
+SOAPAction: "urn:accounting:reports:v1/GetAccountsReceivableAging"
+Authorization: Bearer {{accessToken}}
+
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:m="urn:accounting:reports:v1"
+    xmlns:d="urn:accounting:types:v1" xmlns:i="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:a="http://schemas.microsoft.com/2003/10/Serialization/Arrays">
+  <s:Body>
+    <m:GetAccountsReceivableAging>
+      <m:request>
+        <d:Date>{{toDate}}</d:Date>
+      </m:request>
+    </m:GetAccountsReceivableAging>
+  </s:Body>
+</s:Envelope>

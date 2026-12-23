@@ -1,0 +1,59 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: accounting_e2e
+      POSTGRES_USER: accounting
+      POSTGRES_PASSWORD: ${E2E_DB_PASSWORD:?Set E2E_DB_PASSWORD}
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "accounting", "-d", "accounting_e2e"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+  api:
+    build: ..
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: "8080"
+      ConnectionStrings__Accounting: "Host=postgres;Port=5432;Database=accounting_e2e;Username=accounting;Password=${E2E_DB_PASSWORD}"
+      Jwt__SigningKey: ${E2E_JWT_KEY:?Set E2E_JWT_KEY}
+      Jwt__AccessMinutes: "1"
+      Database__Migrate: "true"
+      Seed__Enabled: "true"
+      Seed__Password: ${E2E_PASSWORD:?Set E2E_PASSWORD}
+      Seed__FinancialData: "false"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://localhost:8080/health/ready"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+  redis:
+    image: redis:8-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+  frontend:
+    build: .
+    environment:
+      APP_URL: http://localhost:3100
+      SOAP_API_BASE_URL: http://api:8080
+      ALLOW_INSECURE_SOAP: "true"
+      SESSION_SECRET: ${E2E_SESSION_SECRET:?Set E2E_SESSION_SECRET}
+      REDIS_URL: redis://redis:6379
+    ports: ["127.0.0.1:3100:3000"]
+    depends_on:
+      api:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 12

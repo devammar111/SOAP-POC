@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Body>
+    <s:Fault>
+      <faultcode xmlns:a="urn:accounting:faults:v1">a:UNAUTHENTICATED</faultcode>
+      <faultstring xml:lang="en-US">A valid bearer token is required.</faultstring>
+      <detail>
+        <AccountingFault xmlns="urn:accounting:faults:v1" xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+          <ErrorCode>UNAUTHENTICATED</ErrorCode>
+          <Message>A valid bearer token is required.</Message>
+          <CorrelationId>example-anonymous</CorrelationId>
+          <ValidationErrors />
+        </AccountingFault>
+      </detail>
+    </s:Fault>
+  </s:Body>
+</s:Envelope>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Body>
+    <s:Fault>
+      <faultcode xmlns:a="urn:accounting:faults:v1">a:ACCOUNTING_PERIOD_CLOSED</faultcode>
+      <faultstring xml:lang="en-US">The transaction date must be inside an open accounting period.</faultstring>
+      <detail>
+        <AccountingFault xmlns="urn:accounting:faults:v1" xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+          <ErrorCode>ACCOUNTING_PERIOD_CLOSED</ErrorCode>
+          <Message>The transaction date must be inside an open accounting period.</Message>
+          <CorrelationId>example-closed-period</CorrelationId>
+          <ValidationErrors />
+        </AccountingFault>
+      </detail>
+    </s:Fault>
+  </s:Body>
+</s:Envelope>

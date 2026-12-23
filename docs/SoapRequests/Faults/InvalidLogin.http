@@ -1,0 +1,18 @@
+# Expected HTTP 500. See the adjacent response XML.
+POST {{baseUrl}}/soap/v1/AuthService.svc HTTP/1.1
+Content-Type: text/xml; charset=utf-8
+SOAPAction: "urn:accounting:auth:v1/Login"
+X-Correlation-ID: example-invalid-login
+
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:m="urn:accounting:auth:v1"
+    xmlns:d="urn:accounting:types:v1">
+  <s:Body>
+    <m:Login>
+      <m:request>
+        <d:UsernameOrEmail>unknown-example</d:UsernameOrEmail>
+        <d:Password>{{invalidPassword}}</d:Password>
+        <d:OrganizationId>{{organizationId}}</d:OrganizationId>
+      </m:request>
+    </m:Login>
+  </s:Body>
+</s:Envelope>

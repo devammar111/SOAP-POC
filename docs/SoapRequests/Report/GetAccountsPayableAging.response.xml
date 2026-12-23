@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:m="urn:accounting:reports:v1"
+    xmlns:d="urn:accounting:types:v1" xmlns:i="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:a="http://schemas.microsoft.com/2003/10/Serialization/Arrays">
+  <s:Body>
+    <m:GetAccountsPayableAgingResponse>
+      <m:GetAccountsPayableAgingResult>
+        <d:CurrencyCode>PKR</d:CurrencyCode>
+        <d:Lines>
+          <d:AgingLine>
+            <d:InvoiceId>22222222-2222-4222-8222-000000000004</d:InvoiceId>
+            <d:PartyId>22222222-2222-4222-8222-000000000010</d:PartyId>
+            <d:InvoiceNumber>INV-PURCHASE-00000001</d:InvoiceNumber>
+            <d:DueDate>2026-06-30</d:DueDate>
+            <d:Current>1180</d:Current>
+            <d:Days1To30>0</d:Days1To30>
+            <d:Days31To60>0</d:Days31To60>
+            <d:Days61To90>0</d:Days61To90>
+            <d:DaysOver90>0</d:DaysOver90>
+            <d:Outstanding>1180</d:Outstanding>
+          </d:AgingLine>
+        </d:Lines>
+        <d:TotalOutstanding>1180</d:TotalOutstanding>
+      </m:GetAccountsPayableAgingResult>
+    </m:GetAccountsPayableAgingResponse>
+  </s:Body>
+</s:Envelope>

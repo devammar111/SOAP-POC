@@ -1,0 +1,119 @@
+services:
+  accounting-frontend:
+    profiles: [frontend]
+    build:
+      context: ./frontend
+    environment:
+      APP_URL: ${FRONTEND_APP_URL:-http://localhost:3000}
+      SOAP_API_BASE_URL: http://api:8080
+      ALLOW_INSECURE_SOAP: "true"
+      SESSION_SECRET: ${FRONTEND_SESSION_SECRET:-}
+      REDIS_URL: redis://redis:6379
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-3000}:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 8
+    networks: [accounting, sessions]
+
+  redis:
+    profiles: [frontend]
+    image: redis:8-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [sessions]
+
+
+  api:
+    build:
+      context: .
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: "8080"
+      ConnectionStrings__Accounting: "Host=postgres;Port=5432;Database=${POSTGRES_DB:-accounting};Username=${POSTGRES_USER:-accounting};Password=${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}"
+      Jwt__Issuer: ${JWT_ISSUER:-accounting-soap}
+      Jwt__Audience: ${JWT_AUDIENCE:-accounting-clients}
+      Jwt__SigningKey: ${JWT_SIGNING_KEY:?Set JWT_SIGNING_KEY in .env}
+      Jwt__AccessMinutes: ${JWT_ACCESS_MINUTES:-15}
+      Jwt__RefreshDays: ${JWT_REFRESH_DAYS:-14}
+      Database__Migrate: ${DATABASE_MIGRATE:-true}
+      Seed__Enabled: ${SEED_ENABLED:-true}
+      Seed__Password: ${SEED_PASSWORD:-}
+      Elastic__Endpoint: ${ELASTIC_ENDPOINT:-}
+      Elastic__ApiKey: ${ELASTIC_API_KEY:-}
+      MediatR__LicenseKey: ${MEDIATR_LICENSE_KEY:-}
+    ports:
+      - "127.0.0.1:${API_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://localhost:8080/health/ready"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 45s
+    networks: [accounting]
+
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-accounting}
+      POSTGRES_USER: ${POSTGRES_USER:-accounting}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    networks: [accounting]
+
+  elasticsearch:
+    profiles: [observability]
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.2.2
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: "-Xms512m -Xmx512m"
+    ports:
+      - "127.0.0.1:9200:9200"
+    volumes:
+      - elastic-data:/usr/share/elasticsearch/data
+    networks: [accounting]
+
+  kibana:
+    profiles: [observability]
+    image: docker.elastic.co/kibana/kibana:9.2.2
+    environment:
+      ELASTICSEARCH_HOSTS: '["http://elasticsearch:9200"]'
+    ports:
+      - "127.0.0.1:5601:5601"
+    depends_on: [elasticsearch]
+    networks: [accounting]
+
+volumes:
+  postgres-data:
+  redis-data:
+  elastic-data:
+
+networks:
+  accounting:
+  sessions:
+    internal: true

@@ -1,0 +1,427 @@
+{
+  "CreateAccount": {
+    "input": "AccountInput",
+    "output": "AccountView",
+    "permission": "Accounts.Create"
+  },
+  "GetAccountById": {
+    "input": "EntityKey",
+    "output": "AccountView",
+    "permission": "Accounts.Read"
+  },
+  "GetAccounts": {
+    "input": "AccountFilter",
+    "output": "PagedAccountView",
+    "permission": "Accounts.Read"
+  },
+  "UpdateAccount": {
+    "input": "AccountChange",
+    "output": "AccountView",
+    "permission": "Accounts.Update"
+  },
+  "DeleteAccount": {
+    "input": "EntityKey",
+    "output": "Acknowledgement",
+    "permission": "Accounts.Delete"
+  },
+  "CreateAccountingPeriod": {
+    "input": "PeriodInput",
+    "output": "PeriodView",
+    "permission": "AccountingPeriods.Manage"
+  },
+  "GetAccountingPeriodById": {
+    "input": "EntityKey",
+    "output": "PeriodView",
+    "permission": "AccountingPeriods.Read"
+  },
+  "GetAccountingPeriods": {
+    "input": "PageInput",
+    "output": "PagedPeriodView",
+    "permission": "AccountingPeriods.Read"
+  },
+  "UpdateAccountingPeriod": {
+    "input": "PeriodChange",
+    "output": "PeriodView",
+    "permission": "AccountingPeriods.Manage"
+  },
+  "DeleteAccountingPeriod": {
+    "input": "EntityKey",
+    "output": "Acknowledgement",
+    "permission": "AccountingPeriods.Manage"
+  },
+  "Login": {
+    "input": "LoginInput",
+    "output": "TokenView",
+    "permission": "Anonymous"
+  },
+  "RefreshToken": {
+    "input": "RefreshInput",
+    "output": "TokenView",
+    "permission": "Anonymous"
+  },
+  "RevokeToken": {
+    "input": "RefreshInput",
+    "output": "Acknowledgement",
+    "permission": "Authenticated"
+  },
+  "ChangePassword": {
+    "input": "ChangePasswordInput",
+    "output": "Acknowledgement",
+    "permission": "Authenticated"
+  },
+  "GetCurrentUser": {
+    "input": "EmptyInput",
+    "output": "UserView",
+    "permission": "Authenticated"
+  },
+  "CreateCustomer": {
+    "input": "PartyInput",
+    "output": "PartyView",
+    "permission": "Customers.Manage"
+  },
+  "GetCustomerById": {
+    "input": "EntityKey",
+    "output": "PartyView",
+    "permission": "Customers.Read"
+  },
+  "GetCustomers": {
+    "input": "PageInput",
+    "output": "PagedPartyView",
+    "permission": "Customers.Read"
+  },
+  "UpdateCustomer": {
+    "input": "PartyChange",
+    "output": "PartyView",
+    "permission": "Customers.Manage"
+  },
+  "DeleteCustomer": {
+    "input": "EntityKey",
+    "output": "Acknowledgement",
+    "permission": "Customers.Manage"
+  },
+  "CreateInvoice": {
+    "input": "InvoiceInput",
+    "output": "InvoiceView",
+    "permission": "Invoices.Create"
+  },
+  "GetInvoiceById": {
+    "input": "EntityKey",
+    "output": "InvoiceView",
+    "permission": "Invoices.Read"
+  },
+  "GetInvoices": {
+    "input": "InvoiceFilter",
+    "output": "PagedInvoiceView",
+    "permission": "Invoices.Read"
+  },
+  "UpdateInvoice": {
+    "input": "InvoiceChange",
+    "output": "InvoiceView",
+    "permission": "Invoices.Update"
+  },
+  "DeleteInvoice": {
+    "input": "VersionKey",
+    "output": "Acknowledgement",
+    "permission": "Invoices.Delete"
+  },
+  "ApproveInvoice": {
+    "input": "VersionKey",
+    "output": "InvoiceView",
+    "permission": "Invoices.Approve"
+  },
+  "IssueInvoice": {
+    "input": "DocumentAction",
+    "output": "InvoiceView",
+    "permission": "Invoices.Issue"
+  },
+  "CancelInvoice": {
+    "input": "DocumentReversal",
+    "output": "InvoiceView",
+    "permission": "Invoices.Cancel"
+  },
+  "GetOutstandingInvoices": {
+    "input": "InvoiceFilter",
+    "output": "PagedInvoiceView",
+    "permission": "Invoices.Read"
+  },
+  "GetInvoicesByCustomer": {
+    "input": "InvoiceFilter",
+    "output": "PagedInvoiceView",
+    "permission": "Invoices.Read"
+  },
+  "GetInvoicesBySupplier": {
+    "input": "InvoiceFilter",
+    "output": "PagedInvoiceView",
+    "permission": "Invoices.Read"
+  },
+  "GetLedgerByAccount": {
+    "input": "LedgerFilter",
+    "output": "PagedLedgerView",
+    "permission": "Ledger.Read"
+  },
+  "GetLedgerEntries": {
+    "input": "LedgerFilter",
+    "output": "PagedLedgerView",
+    "permission": "Ledger.Read"
+  },
+  "GetAccountBalance": {
+    "input": "BalanceInput",
+    "output": "BalanceView",
+    "permission": "Ledger.Read"
+  },
+  "GetOpeningBalance": {
+    "input": "BalanceInput",
+    "output": "BalanceView",
+    "permission": "Ledger.Read"
+  },
+  "GetClosingBalance": {
+    "input": "BalanceInput",
+    "output": "BalanceView",
+    "permission": "Ledger.Read"
+  },
+  "GetTrialBalance": {
+    "input": "DateRange",
+    "output": "TrialView",
+    "permission": "Ledger.Read"
+  },
+  "GetGeneralLedgerReport": {
+    "input": "LedgerFilter",
+    "output": "GeneralLedgerView",
+    "permission": "Ledger.Read"
+  },
+  "CreateOrganization": {
+    "input": "OrganizationInput",
+    "output": "OrganizationView",
+    "permission": "Organizations.Create"
+  },
+  "GetOrganizationById": {
+    "input": "EntityKey",
+    "output": "OrganizationView",
+    "permission": "Organizations.Manage"
+  },
+  "GetOrganizations": {
+    "input": "PageInput",
+    "output": "PagedOrganizationView",
+    "permission": "Organizations.Manage"
+  },
+  "UpdateOrganization": {
+    "input": "OrganizationChange",
+    "output": "OrganizationView",
+    "permission": "Organizations.Manage"
+  },
+  "DeleteOrganization": {
+    "input": "EntityKey",
+    "output": "Acknowledgement",
+    "permission": "Organizations.Manage"
+  },
+  "CreateAccountingSettings": {
+    "input": "SettingsInput",
+    "output": "SettingsView",
+    "permission": "Organizations.Manage"
+  },
+  "GetAccountingSettings": {
+    "input": "EmptyInput",
+    "output": "SettingsView",
+    "permission": "Settings.Read"
+  },
+  "UpdateAccountingSettings": {
+    "input": "SettingsInput",
+    "output": "SettingsView",
+    "permission": "Organizations.Manage"
+  },
+  "DeleteAccountingSettings": {
+    "input": "EmptyInput",
+    "output": "Acknowledgement",
+    "permission": "Organizations.Manage"
+  },
+  "CreateAccountMapping": {
+    "input": "MappingInput",
+    "output": "MappingView",
+    "permission": "Organizations.Manage"
+  },
+  "GetAccountMapping": {
+    "input": "MappingKey",
+    "output": "MappingView",
+    "permission": "Settings.Read"
+  },
+  "GetAccountMappings": {
+    "input": "EmptyInput",
+    "output": "ArrayOfMappingView",
+    "permission": "Settings.Read"
+  },
+  "UpdateAccountMapping": {
+    "input": "MappingInput",
+    "output": "MappingView",
+    "permission": "Organizations.Manage"
+  },
+  "DeleteAccountMapping": {
+    "input": "MappingKey",
+    "output": "Acknowledgement",
+    "permission": "Organizations.Manage"
+  },
+  "RecordPayment": {
+    "input": "PaymentInput",
+    "output": "PaymentView",
+    "permission": "Payments.Create"
+  },
+  "GetPaymentById": {
+    "input": "EntityKey",
+    "output": "PaymentView",
+    "permission": "Payments.Read"
+  },
+  "GetPayments": {
+    "input": "PaymentFilter",
+    "output": "PagedPaymentView",
+    "permission": "Payments.Read"
+  },
+  "GetPaymentsByInvoice": {
+    "input": "PaymentFilter",
+    "output": "PagedPaymentView",
+    "permission": "Payments.Read"
+  },
+  "ReversePayment": {
+    "input": "PaymentReversal",
+    "output": "PaymentView",
+    "permission": "Payments.Reverse"
+  },
+  "GetBalanceSheet": {
+    "input": "AsOf",
+    "output": "BalanceSheetView",
+    "permission": "Reports.Read"
+  },
+  "GetProfitAndLoss": {
+    "input": "DateRange",
+    "output": "ProfitAndLossView",
+    "permission": "Reports.Read"
+  },
+  "GetAccountsReceivableAging": {
+    "input": "AsOf",
+    "output": "AgingView",
+    "permission": "Reports.Read"
+  },
+  "GetAccountsPayableAging": {
+    "input": "AsOf",
+    "output": "AgingView",
+    "permission": "Reports.Read"
+  },
+  "GetCustomerStatement": {
+    "input": "StatementFilter",
+    "output": "StatementView",
+    "permission": "Reports.Read"
+  },
+  "GetSupplierStatement": {
+    "input": "StatementFilter",
+    "output": "StatementView",
+    "permission": "Reports.Read"
+  },
+  "GetReportTrialBalance": {
+    "input": "DateRange",
+    "output": "TrialView",
+    "permission": "Reports.Read"
+  },
+  "GetReportGeneralLedger": {
+    "input": "LedgerFilter",
+    "output": "GeneralLedgerView",
+    "permission": "Reports.Read"
+  },
+  "CreateSupplier": {
+    "input": "PartyInput",
+    "output": "PartyView",
+    "permission": "Suppliers.Manage"
+  },
+  "GetSupplierById": {
+    "input": "EntityKey",
+    "output": "PartyView",
+    "permission": "Suppliers.Read"
+  },
+  "GetSuppliers": {
+    "input": "PageInput",
+    "output": "PagedPartyView",
+    "permission": "Suppliers.Read"
+  },
+  "UpdateSupplier": {
+    "input": "PartyChange",
+    "output": "PartyView",
+    "permission": "Suppliers.Manage"
+  },
+  "DeleteSupplier": {
+    "input": "EntityKey",
+    "output": "Acknowledgement",
+    "permission": "Suppliers.Manage"
+  },
+  "CreateUser": {
+    "input": "UserInput",
+    "output": "UserView",
+    "permission": "Users.Manage"
+  },
+  "GetUserById": {
+    "input": "EntityKey",
+    "output": "UserView",
+    "permission": "Users.Read"
+  },
+  "GetUsers": {
+    "input": "PageInput",
+    "output": "PagedUserView",
+    "permission": "Users.Read"
+  },
+  "SetUserRoles": {
+    "input": "UserRolesInput",
+    "output": "UserView",
+    "permission": "Users.Manage"
+  },
+  "RemoveUser": {
+    "input": "EntityKey",
+    "output": "Acknowledgement",
+    "permission": "Users.Manage"
+  },
+  "CreateVoucher": {
+    "input": "VoucherInput",
+    "output": "VoucherView",
+    "permission": "Vouchers.Create"
+  },
+  "GetVoucherById": {
+    "input": "EntityKey",
+    "output": "VoucherView",
+    "permission": "Vouchers.Read"
+  },
+  "GetVouchers": {
+    "input": "VoucherFilter",
+    "output": "PagedVoucherView",
+    "permission": "Vouchers.Read"
+  },
+  "UpdateVoucher": {
+    "input": "VoucherChange",
+    "output": "VoucherView",
+    "permission": "Vouchers.Update"
+  },
+  "DeleteVoucher": {
+    "input": "VersionKey",
+    "output": "Acknowledgement",
+    "permission": "Vouchers.Delete"
+  },
+  "SubmitVoucherForApproval": {
+    "input": "VersionKey",
+    "output": "VoucherView",
+    "permission": "Vouchers.Update"
+  },
+  "ApproveVoucher": {
+    "input": "VersionKey",
+    "output": "VoucherView",
+    "permission": "Vouchers.Approve"
+  },
+  "RejectVoucher": {
+    "input": "VersionKey",
+    "output": "VoucherView",
+    "permission": "Vouchers.Approve"
+  },
+  "PostVoucher": {
+    "input": "DocumentAction",
+    "output": "VoucherView",
+    "permission": "Vouchers.Post"
+  },
+  "ReverseVoucher": {
+    "input": "DocumentReversal",
+    "output": "VoucherView",
+    "permission": "Vouchers.Reverse"
+  }
+}

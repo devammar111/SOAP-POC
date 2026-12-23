@@ -1,0 +1,20 @@
+# Expected HTTP 200 response in GetVouchers.response.xml
+POST {{baseUrl}}/soap/v1/VoucherService.svc HTTP/1.1
+Content-Type: text/xml; charset=utf-8
+SOAPAction: "urn:accounting:vouchers:v1/GetVouchers"
+Authorization: Bearer {{accessToken}}
+
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:m="urn:accounting:vouchers:v1"
+    xmlns:d="urn:accounting:types:v1" xmlns:i="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:a="http://schemas.microsoft.com/2003/10/Serialization/Arrays">
+  <s:Body>
+    <m:GetVouchers>
+      <m:request>
+        <d:Page>1</d:Page>
+        <d:PageSize>50</d:PageSize>
+        <d:From>{{fromDate}}</d:From>
+        <d:To>{{toDate}}</d:To>
+      </m:request>
+    </m:GetVouchers>
+  </s:Body>
+</s:Envelope>

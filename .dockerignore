@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+**/logs/
+**/.env
+**/.env.*
+**/*.pfx
+**/*.key
+.cache/
+.vs/
+.git/
+TestResults/
+
+frontend/

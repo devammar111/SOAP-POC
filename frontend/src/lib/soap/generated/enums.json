@@ -1,0 +1,56 @@
+{
+  "AccountType": [
+    "Asset",
+    "Liability",
+    "Equity",
+    "Revenue",
+    "Expense"
+  ],
+  "VoucherType": [
+    "Journal",
+    "Payment",
+    "Receipt",
+    "Contra",
+    "Sales",
+    "Purchase"
+  ],
+  "VoucherStatus": [
+    "Draft",
+    "PendingApproval",
+    "Approved",
+    "Posted",
+    "Rejected",
+    "Reversed",
+    "Cancelled"
+  ],
+  "InvoiceType": [
+    "Sales",
+    "Purchase"
+  ],
+  "InvoiceStatus": [
+    "Draft",
+    "Approved",
+    "Issued",
+    "PartiallyPaid",
+    "Paid",
+    "Cancelled"
+  ],
+  "PaymentMethod": [
+    "Cash",
+    "BankTransfer",
+    "Cheque",
+    "Card"
+  ],
+  "PaymentStatus": [
+    "Posted",
+    "Reversed"
+  ],
+  "MappingType": [
+    "Receivables",
+    "Payables",
+    "OutputTax",
+    "InputTax",
+    "Cash",
+    "Bank"
+  ]
+}

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:m="urn:accounting:ledger:v1"
+    xmlns:d="urn:accounting:types:v1" xmlns:i="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:a="http://schemas.microsoft.com/2003/10/Serialization/Arrays">
+  <s:Body>
+    <m:GetGeneralLedgerReportResponse>
+      <m:GetGeneralLedgerReportResult>
+        <d:Entries>
+          <d:Items>
+            <d:LedgerView>
+              <d:Id>22222222-2222-4222-8222-000000000009</d:Id>
+              <d:OrganizationId>11111111-1111-4111-8111-111111111111</d:OrganizationId>
+              <d:AccountId>22222222-2222-4222-8222-000000000001</d:AccountId>
+              <d:VoucherId>22222222-2222-4222-8222-000000000005</d:VoucherId>
+              <d:VoucherEntryId>22222222-2222-4222-8222-000000000007</d:VoucherEntryId>
+              <d:VoucherType>Journal</d:VoucherType>
+              <d:TransactionDate>2026-06-01</d:TransactionDate>
+              <d:ReferenceNumber>JRN-DEMO</d:ReferenceNumber>
+              <d:Description>Opening capital</d:Description>
+              <d:DebitAmount>1000</d:DebitAmount>
+              <d:CreditAmount>0</d:CreditAmount>
+              <d:CurrencyCode>PKR</d:CurrencyCode>
+              <d:CreatedAt>2026-06-01T10:00:00Z</d:CreatedAt>
+              <d:CreatedBy>22222222-2222-4222-8222-000000000003</d:CreatedBy>
+            </d:LedgerView>
+          </d:Items>
+          <d:Page>1</d:Page>
+          <d:PageSize>50</d:PageSize>
+          <d:TotalCount>1</d:TotalCount>
+        </d:Entries>
+        <d:Balances>
+          <d:BalanceView>
+            <d:AccountId>22222222-2222-4222-8222-000000000001</d:AccountId>
+            <d:CurrencyCode>PKR</d:CurrencyCode>
+            <d:OpeningBalance>0</d:OpeningBalance>
+            <d:PeriodDebit>1000</d:PeriodDebit>
+            <d:PeriodCredit>0</d:PeriodCredit>
+            <d:ClosingBalance>1000</d:ClosingBalance>
+          </d:BalanceView>
+        </d:Balances>
+      </m:GetGeneralLedgerReportResult>
+    </m:GetGeneralLedgerReportResponse>
+  </s:Body>
+</s:Envelope>

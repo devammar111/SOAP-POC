@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:m="urn:accounting:reports:v1"
+    xmlns:d="urn:accounting:types:v1" xmlns:i="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:a="http://schemas.microsoft.com/2003/10/Serialization/Arrays">
+  <s:Body>
+    <m:GetCustomerStatementResponse>
+      <m:GetCustomerStatementResult>
+        <d:PartyId>22222222-2222-4222-8222-000000000010</d:PartyId>
+        <d:CurrencyCode>PKR</d:CurrencyCode>
+        <d:OpeningBalance>0</d:OpeningBalance>
+        <d:ClosingBalance>1180</d:ClosingBalance>
+        <d:Lines>
+          <d:Items>
+            <d:StatementLine>
+              <d:Date>2026-06-01</d:Date>
+              <d:InvoiceId>22222222-2222-4222-8222-000000000004</d:InvoiceId>
+              <d:VoucherId>22222222-2222-4222-8222-000000000005</d:VoucherId>
+              <d:DocumentNumber>INV-SALES-00000001</d:DocumentNumber>
+              <d:EventType>Invoice</d:EventType>
+              <d:Movement>1180</d:Movement>
+            </d:StatementLine>
+          </d:Items>
+          <d:Page>1</d:Page>
+          <d:PageSize>50</d:PageSize>
+          <d:TotalCount>1</d:TotalCount>
+        </d:Lines>
+      </m:GetCustomerStatementResult>
+    </m:GetCustomerStatementResponse>
+  </s:Body>
+</s:Envelope>

@@ -1,0 +1,14 @@
+bin/
+obj/
+.vs/
+.cache/
+.env
+.env.*
+!.env.example
+logs/
+TestResults/
+*.user
+*.pfx
+*.key
+*.binlog
+*.secrets.json

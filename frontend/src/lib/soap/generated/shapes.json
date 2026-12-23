@@ -1,0 +1,3323 @@
+{
+  "AccountInput": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "AccountCode",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "AccountName",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "AccountType",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "AccountType"
+      },
+      {
+        "name": "ParentAccountId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid?"
+      },
+      {
+        "name": "Description",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string?"
+      },
+      {
+        "name": "IsPostingAccount",
+        "type": "boolean",
+        "nullable": false,
+        "many": false,
+        "cs": "bool"
+      },
+      {
+        "name": "IsActive",
+        "type": "boolean",
+        "nullable": false,
+        "many": false,
+        "cs": "bool"
+      }
+    ]
+  },
+  "AccountView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Id",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "OrganizationId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "AccountCode",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "AccountName",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "AccountType",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "AccountType"
+      },
+      {
+        "name": "ParentAccountId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid?"
+      },
+      {
+        "name": "Description",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "IsPostingAccount",
+        "type": "boolean",
+        "nullable": false,
+        "many": false,
+        "cs": "bool"
+      },
+      {
+        "name": "IsActive",
+        "type": "boolean",
+        "nullable": false,
+        "many": false,
+        "cs": "bool"
+      },
+      {
+        "name": "CreatedAt",
+        "type": "dateTime",
+        "nullable": false,
+        "many": false,
+        "cs": "DateTime"
+      },
+      {
+        "name": "CreatedBy",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "UpdatedAt",
+        "type": "dateTime",
+        "nullable": true,
+        "many": false,
+        "cs": "DateTime?"
+      },
+      {
+        "name": "UpdatedBy",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid?"
+      },
+      {
+        "name": "IsDeleted",
+        "type": "boolean",
+        "nullable": false,
+        "many": false,
+        "cs": "bool"
+      }
+    ]
+  },
+  "EntityKey": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Id",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      }
+    ]
+  },
+  "AccountFilter": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Page",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      },
+      {
+        "name": "PageSize",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      },
+      {
+        "name": "Search",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string?"
+      },
+      {
+        "name": "SortBy",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string?"
+      },
+      {
+        "name": "Descending",
+        "type": "boolean",
+        "nullable": false,
+        "many": false,
+        "cs": "bool"
+      },
+      {
+        "name": "AccountType",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "AccountType?"
+      },
+      {
+        "name": "IsActive",
+        "type": "boolean",
+        "nullable": true,
+        "many": false,
+        "cs": "bool?"
+      },
+      {
+        "name": "ParentAccountId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid?"
+      }
+    ]
+  },
+  "PagedAccountView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Items",
+        "type": "ArrayOfAccountView",
+        "nullable": true,
+        "many": false,
+        "cs": "AccountView[]"
+      },
+      {
+        "name": "Page",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      },
+      {
+        "name": "PageSize",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      },
+      {
+        "name": "TotalCount",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      }
+    ]
+  },
+  "ArrayOfAccountView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "AccountView",
+        "type": "AccountView",
+        "nullable": true,
+        "many": true,
+        "cs": ""
+      }
+    ]
+  },
+  "AccountChange": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Id",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "Account",
+        "type": "AccountInput",
+        "nullable": true,
+        "many": false,
+        "cs": "AccountInput"
+      }
+    ]
+  },
+  "Acknowledgement": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Succeeded",
+        "type": "boolean",
+        "nullable": false,
+        "many": false,
+        "cs": "bool"
+      }
+    ]
+  },
+  "AccountingFault": {
+    "ns": "urn:accounting:faults:v1",
+    "fields": [
+      {
+        "name": "ErrorCode",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": ""
+      },
+      {
+        "name": "Message",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": ""
+      },
+      {
+        "name": "CorrelationId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": ""
+      },
+      {
+        "name": "ValidationErrors",
+        "type": "ArrayOfValidationError",
+        "nullable": true,
+        "many": false,
+        "cs": ""
+      }
+    ]
+  },
+  "ArrayOfValidationError": {
+    "ns": "urn:accounting:faults:v1",
+    "fields": [
+      {
+        "name": "ValidationError",
+        "type": "ValidationError",
+        "nullable": true,
+        "many": true,
+        "cs": ""
+      }
+    ]
+  },
+  "ValidationError": {
+    "ns": "urn:accounting:faults:v1",
+    "fields": [
+      {
+        "name": "Field",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": ""
+      },
+      {
+        "name": "Messages",
+        "type": "ArrayOfstring",
+        "nullable": true,
+        "many": false,
+        "cs": ""
+      }
+    ]
+  },
+  "ArrayOfstring": {
+    "ns": "http://schemas.microsoft.com/2003/10/Serialization/Arrays",
+    "fields": [
+      {
+        "name": "string",
+        "type": "string",
+        "nullable": true,
+        "many": true,
+        "cs": ""
+      }
+    ]
+  },
+  "PeriodInput": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Name",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "StartDate",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "DateOnly"
+      },
+      {
+        "name": "EndDate",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "DateOnly"
+      },
+      {
+        "name": "IsClosed",
+        "type": "boolean",
+        "nullable": false,
+        "many": false,
+        "cs": "bool"
+      }
+    ]
+  },
+  "PeriodView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Id",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "OrganizationId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "Name",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "StartDate",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "DateOnly"
+      },
+      {
+        "name": "EndDate",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "DateOnly"
+      },
+      {
+        "name": "IsClosed",
+        "type": "boolean",
+        "nullable": false,
+        "many": false,
+        "cs": "bool"
+      }
+    ]
+  },
+  "PageInput": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Page",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      },
+      {
+        "name": "PageSize",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      },
+      {
+        "name": "Search",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string?"
+      }
+    ]
+  },
+  "PagedPeriodView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Items",
+        "type": "ArrayOfPeriodView",
+        "nullable": true,
+        "many": false,
+        "cs": "PeriodView[]"
+      },
+      {
+        "name": "Page",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      },
+      {
+        "name": "PageSize",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      },
+      {
+        "name": "TotalCount",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      }
+    ]
+  },
+  "ArrayOfPeriodView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "PeriodView",
+        "type": "PeriodView",
+        "nullable": true,
+        "many": true,
+        "cs": ""
+      }
+    ]
+  },
+  "PeriodChange": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Id",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "Period",
+        "type": "PeriodInput",
+        "nullable": true,
+        "many": false,
+        "cs": "PeriodInput"
+      }
+    ]
+  },
+  "LoginInput": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "UsernameOrEmail",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "Password",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "OrganizationId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      }
+    ]
+  },
+  "TokenView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "AccessToken",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "RefreshToken",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "TokenType",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "ExpiresAt",
+        "type": "dateTime",
+        "nullable": false,
+        "many": false,
+        "cs": "DateTime"
+      },
+      {
+        "name": "UserId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "Username",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "OrganizationId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "Roles",
+        "type": "ArrayOfstring",
+        "nullable": true,
+        "many": false,
+        "cs": "string[]"
+      },
+      {
+        "name": "Permissions",
+        "type": "ArrayOfstring",
+        "nullable": true,
+        "many": false,
+        "cs": "string[]"
+      }
+    ]
+  },
+  "RefreshInput": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "RefreshToken",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      }
+    ]
+  },
+  "ChangePasswordInput": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "CurrentPassword",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "NewPassword",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      }
+    ]
+  },
+  "EmptyInput": {
+    "ns": "urn:accounting:types:v1",
+    "fields": []
+  },
+  "UserView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "UserId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "Username",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "Email",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "OrganizationId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "Roles",
+        "type": "ArrayOfstring",
+        "nullable": true,
+        "many": false,
+        "cs": "string[]"
+      },
+      {
+        "name": "Permissions",
+        "type": "ArrayOfstring",
+        "nullable": true,
+        "many": false,
+        "cs": "string[]"
+      }
+    ]
+  },
+  "PartyInput": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Code",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "Name",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "Email",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string?"
+      }
+    ]
+  },
+  "PartyView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Id",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "OrganizationId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "Code",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "Name",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "Email",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      }
+    ]
+  },
+  "PagedPartyView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Items",
+        "type": "ArrayOfPartyView",
+        "nullable": true,
+        "many": false,
+        "cs": "PartyView[]"
+      },
+      {
+        "name": "Page",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      },
+      {
+        "name": "PageSize",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      },
+      {
+        "name": "TotalCount",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      }
+    ]
+  },
+  "ArrayOfPartyView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "PartyView",
+        "type": "PartyView",
+        "nullable": true,
+        "many": true,
+        "cs": ""
+      }
+    ]
+  },
+  "PartyChange": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Id",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "Party",
+        "type": "PartyInput",
+        "nullable": true,
+        "many": false,
+        "cs": "PartyInput"
+      }
+    ]
+  },
+  "InvoiceInput": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "InvoiceType",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "InvoiceType"
+      },
+      {
+        "name": "PartyId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "InvoiceDate",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "DateOnly"
+      },
+      {
+        "name": "DueDate",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "DateOnly"
+      },
+      {
+        "name": "CurrencyCode",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "ReferenceNumber",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string?"
+      },
+      {
+        "name": "Notes",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string?"
+      },
+      {
+        "name": "Items",
+        "type": "ArrayOfItemData",
+        "nullable": true,
+        "many": false,
+        "cs": "ItemData[]"
+      }
+    ]
+  },
+  "ArrayOfItemData": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "ItemData",
+        "type": "ItemData",
+        "nullable": true,
+        "many": true,
+        "cs": ""
+      }
+    ]
+  },
+  "ItemData": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "ItemCode",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "Description",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "Quantity",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "UnitPrice",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "DiscountAmount",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "TaxRate",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "AccountId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      }
+    ]
+  },
+  "InvoiceView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Id",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "OrganizationId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "InvoiceNumber",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "InvoiceType",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "InvoiceType"
+      },
+      {
+        "name": "CustomerId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid?"
+      },
+      {
+        "name": "SupplierId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid?"
+      },
+      {
+        "name": "InvoiceDate",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "DateOnly"
+      },
+      {
+        "name": "DueDate",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "DateOnly"
+      },
+      {
+        "name": "ReferenceNumber",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "CurrencyCode",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "SubTotal",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "DiscountAmount",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "TaxAmount",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "TotalAmount",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "PaidAmount",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "OutstandingAmount",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "Status",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "InvoiceStatus"
+      },
+      {
+        "name": "LinkedVoucherId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid?"
+      },
+      {
+        "name": "CancellationVoucherId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid?"
+      },
+      {
+        "name": "Notes",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "CreatedAt",
+        "type": "dateTime",
+        "nullable": false,
+        "many": false,
+        "cs": "DateTime"
+      },
+      {
+        "name": "CreatedBy",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "UpdatedAt",
+        "type": "dateTime",
+        "nullable": true,
+        "many": false,
+        "cs": "DateTime?"
+      },
+      {
+        "name": "UpdatedBy",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid?"
+      },
+      {
+        "name": "ConcurrencyVersion",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "Items",
+        "type": "ArrayOfItemView",
+        "nullable": true,
+        "many": false,
+        "cs": "ItemView[]"
+      }
+    ]
+  },
+  "ArrayOfItemView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "ItemView",
+        "type": "ItemView",
+        "nullable": true,
+        "many": true,
+        "cs": ""
+      }
+    ]
+  },
+  "ItemView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Id",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "ItemCode",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "Description",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "Quantity",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "UnitPrice",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "DiscountAmount",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "TaxRate",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "TaxAmount",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "LineTotal",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "AccountId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      }
+    ]
+  },
+  "InvoiceFilter": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Page",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      },
+      {
+        "name": "PageSize",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      },
+      {
+        "name": "InvoiceType",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "InvoiceType?"
+      },
+      {
+        "name": "Status",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "InvoiceStatus?"
+      },
+      {
+        "name": "PartyId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid?"
+      },
+      {
+        "name": "From",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "DateOnly?"
+      },
+      {
+        "name": "To",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "DateOnly?"
+      }
+    ]
+  },
+  "PagedInvoiceView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Items",
+        "type": "ArrayOfInvoiceView",
+        "nullable": true,
+        "many": false,
+        "cs": "InvoiceView[]"
+      },
+      {
+        "name": "Page",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      },
+      {
+        "name": "PageSize",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      },
+      {
+        "name": "TotalCount",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      }
+    ]
+  },
+  "ArrayOfInvoiceView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "InvoiceView",
+        "type": "InvoiceView",
+        "nullable": true,
+        "many": true,
+        "cs": ""
+      }
+    ]
+  },
+  "InvoiceChange": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Id",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "Version",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "Invoice",
+        "type": "InvoiceInput",
+        "nullable": true,
+        "many": false,
+        "cs": "InvoiceInput"
+      }
+    ]
+  },
+  "VersionKey": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Id",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "Version",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      }
+    ]
+  },
+  "DocumentAction": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Id",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "Version",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "IdempotencyKey",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      }
+    ]
+  },
+  "DocumentReversal": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Id",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "Version",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "Date",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "DateOnly"
+      },
+      {
+        "name": "IdempotencyKey",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      }
+    ]
+  },
+  "LedgerFilter": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Page",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      },
+      {
+        "name": "PageSize",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      },
+      {
+        "name": "AccountId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid?"
+      },
+      {
+        "name": "From",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "DateOnly?"
+      },
+      {
+        "name": "To",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "DateOnly?"
+      },
+      {
+        "name": "VoucherType",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "VoucherType?"
+      },
+      {
+        "name": "ReferenceNumber",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string?"
+      }
+    ]
+  },
+  "PagedLedgerView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Items",
+        "type": "ArrayOfLedgerView",
+        "nullable": true,
+        "many": false,
+        "cs": "LedgerView[]"
+      },
+      {
+        "name": "Page",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      },
+      {
+        "name": "PageSize",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      },
+      {
+        "name": "TotalCount",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      }
+    ]
+  },
+  "ArrayOfLedgerView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "LedgerView",
+        "type": "LedgerView",
+        "nullable": true,
+        "many": true,
+        "cs": ""
+      }
+    ]
+  },
+  "LedgerView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Id",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "OrganizationId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "AccountId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "VoucherId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "VoucherEntryId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "VoucherType",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "VoucherType"
+      },
+      {
+        "name": "TransactionDate",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "DateOnly"
+      },
+      {
+        "name": "ReferenceNumber",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "Description",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "DebitAmount",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "CreditAmount",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "CurrencyCode",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "CreatedAt",
+        "type": "dateTime",
+        "nullable": false,
+        "many": false,
+        "cs": "DateTime"
+      },
+      {
+        "name": "CreatedBy",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      }
+    ]
+  },
+  "BalanceInput": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "AccountId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "From",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "DateOnly"
+      },
+      {
+        "name": "To",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "DateOnly"
+      }
+    ]
+  },
+  "BalanceView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "AccountId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "CurrencyCode",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "OpeningBalance",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "PeriodDebit",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "PeriodCredit",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "ClosingBalance",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      }
+    ]
+  },
+  "DateRange": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "From",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "DateOnly"
+      },
+      {
+        "name": "To",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "DateOnly"
+      }
+    ]
+  },
+  "TrialView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "CurrencyCode",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "Lines",
+        "type": "ArrayOfTrialLine",
+        "nullable": true,
+        "many": false,
+        "cs": "TrialLine[]"
+      },
+      {
+        "name": "TotalDebit",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "TotalCredit",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      }
+    ]
+  },
+  "ArrayOfTrialLine": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "TrialLine",
+        "type": "TrialLine",
+        "nullable": true,
+        "many": true,
+        "cs": ""
+      }
+    ]
+  },
+  "TrialLine": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "AccountId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "AccountCode",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "AccountName",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "AccountType",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "AccountType"
+      },
+      {
+        "name": "OpeningBalance",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "PeriodDebit",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "PeriodCredit",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "ClosingDebit",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "ClosingCredit",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      }
+    ]
+  },
+  "GeneralLedgerView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Entries",
+        "type": "PagedLedgerView",
+        "nullable": true,
+        "many": false,
+        "cs": "PagedLedgerView"
+      },
+      {
+        "name": "Balances",
+        "type": "ArrayOfBalanceView",
+        "nullable": true,
+        "many": false,
+        "cs": "BalanceView[]"
+      }
+    ]
+  },
+  "ArrayOfBalanceView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "BalanceView",
+        "type": "BalanceView",
+        "nullable": true,
+        "many": true,
+        "cs": ""
+      }
+    ]
+  },
+  "OrganizationInput": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Name",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      }
+    ]
+  },
+  "OrganizationView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Id",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "Name",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      }
+    ]
+  },
+  "PagedOrganizationView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Items",
+        "type": "ArrayOfOrganizationView",
+        "nullable": true,
+        "many": false,
+        "cs": "OrganizationView[]"
+      },
+      {
+        "name": "Page",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      },
+      {
+        "name": "PageSize",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      },
+      {
+        "name": "TotalCount",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      }
+    ]
+  },
+  "ArrayOfOrganizationView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "OrganizationView",
+        "type": "OrganizationView",
+        "nullable": true,
+        "many": true,
+        "cs": ""
+      }
+    ]
+  },
+  "OrganizationChange": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Id",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "Name",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      }
+    ]
+  },
+  "SettingsInput": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "BaseCurrency",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      }
+    ]
+  },
+  "SettingsView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "OrganizationId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "BaseCurrency",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      }
+    ]
+  },
+  "MappingInput": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "MappingType",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "MappingType"
+      },
+      {
+        "name": "AccountId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      }
+    ]
+  },
+  "MappingView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "MappingType",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "MappingType"
+      },
+      {
+        "name": "AccountId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      }
+    ]
+  },
+  "MappingKey": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "MappingType",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "MappingType"
+      }
+    ]
+  },
+  "ArrayOfMappingView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "MappingView",
+        "type": "MappingView",
+        "nullable": true,
+        "many": true,
+        "cs": ""
+      }
+    ]
+  },
+  "PaymentInput": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "InvoiceId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "PaymentDate",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "DateOnly"
+      },
+      {
+        "name": "Amount",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "PaymentMethod",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "PaymentMethod"
+      },
+      {
+        "name": "ReferenceNumber",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "BankOrCashAccountId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "IdempotencyKey",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      }
+    ]
+  },
+  "PaymentView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Id",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "OrganizationId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "PaymentNumber",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "InvoiceId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "PaymentDate",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "DateOnly"
+      },
+      {
+        "name": "Amount",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "PaymentMethod",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "PaymentMethod"
+      },
+      {
+        "name": "ReferenceNumber",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "BankOrCashAccountId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "VoucherId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "Status",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "PaymentStatus"
+      },
+      {
+        "name": "ReversalVoucherId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid?"
+      },
+      {
+        "name": "ReversedOn",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "DateOnly?"
+      },
+      {
+        "name": "CreatedAt",
+        "type": "dateTime",
+        "nullable": false,
+        "many": false,
+        "cs": "DateTime"
+      },
+      {
+        "name": "CreatedBy",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      }
+    ]
+  },
+  "PaymentFilter": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Page",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      },
+      {
+        "name": "PageSize",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      },
+      {
+        "name": "InvoiceId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid?"
+      },
+      {
+        "name": "From",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "DateOnly?"
+      },
+      {
+        "name": "To",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "DateOnly?"
+      },
+      {
+        "name": "Status",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "PaymentStatus?"
+      }
+    ]
+  },
+  "PagedPaymentView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Items",
+        "type": "ArrayOfPaymentView",
+        "nullable": true,
+        "many": false,
+        "cs": "PaymentView[]"
+      },
+      {
+        "name": "Page",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      },
+      {
+        "name": "PageSize",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      },
+      {
+        "name": "TotalCount",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      }
+    ]
+  },
+  "ArrayOfPaymentView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "PaymentView",
+        "type": "PaymentView",
+        "nullable": true,
+        "many": true,
+        "cs": ""
+      }
+    ]
+  },
+  "PaymentReversal": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Id",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "Date",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "DateOnly"
+      },
+      {
+        "name": "IdempotencyKey",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      }
+    ]
+  },
+  "AsOf": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Date",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "DateOnly"
+      }
+    ]
+  },
+  "BalanceSheetView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "CurrencyCode",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "AsOfDate",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "DateOnly"
+      },
+      {
+        "name": "Assets",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "Liabilities",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "Equity",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "CurrentAndPriorUnclosedEarnings",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "TotalLiabilitiesAndEquity",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "Lines",
+        "type": "ArrayOfTrialLine",
+        "nullable": true,
+        "many": false,
+        "cs": "TrialLine[]"
+      }
+    ]
+  },
+  "ProfitAndLossView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "CurrencyCode",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "From",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "DateOnly"
+      },
+      {
+        "name": "To",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "DateOnly"
+      },
+      {
+        "name": "Revenue",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "Expenses",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "NetIncome",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "Lines",
+        "type": "ArrayOfTrialLine",
+        "nullable": true,
+        "many": false,
+        "cs": "TrialLine[]"
+      }
+    ]
+  },
+  "AgingView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "CurrencyCode",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "Lines",
+        "type": "ArrayOfAgingLine",
+        "nullable": true,
+        "many": false,
+        "cs": "AgingLine[]"
+      },
+      {
+        "name": "TotalOutstanding",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      }
+    ]
+  },
+  "ArrayOfAgingLine": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "AgingLine",
+        "type": "AgingLine",
+        "nullable": true,
+        "many": true,
+        "cs": ""
+      }
+    ]
+  },
+  "AgingLine": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "InvoiceId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "PartyId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "InvoiceNumber",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "DueDate",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "DateOnly"
+      },
+      {
+        "name": "Current",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "Days1To30",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "Days31To60",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "Days61To90",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "DaysOver90",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "Outstanding",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      }
+    ]
+  },
+  "StatementFilter": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "PartyId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "From",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "DateOnly"
+      },
+      {
+        "name": "To",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "DateOnly"
+      },
+      {
+        "name": "Page",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      },
+      {
+        "name": "PageSize",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      }
+    ]
+  },
+  "StatementView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "PartyId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "CurrencyCode",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "OpeningBalance",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "ClosingBalance",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "Lines",
+        "type": "PagedStatementLine",
+        "nullable": true,
+        "many": false,
+        "cs": "PagedStatementLine"
+      }
+    ]
+  },
+  "PagedStatementLine": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Items",
+        "type": "ArrayOfStatementLine",
+        "nullable": true,
+        "many": false,
+        "cs": "StatementLine[]"
+      },
+      {
+        "name": "Page",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      },
+      {
+        "name": "PageSize",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      },
+      {
+        "name": "TotalCount",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      }
+    ]
+  },
+  "ArrayOfStatementLine": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "StatementLine",
+        "type": "StatementLine",
+        "nullable": true,
+        "many": true,
+        "cs": ""
+      }
+    ]
+  },
+  "StatementLine": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Date",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "DateOnly"
+      },
+      {
+        "name": "InvoiceId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "VoucherId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "DocumentNumber",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "EventType",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "Movement",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      }
+    ]
+  },
+  "UserInput": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Username",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "Email",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "Password",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "Roles",
+        "type": "ArrayOfstring",
+        "nullable": true,
+        "many": false,
+        "cs": "string[]"
+      }
+    ]
+  },
+  "PagedUserView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Items",
+        "type": "ArrayOfUserView",
+        "nullable": true,
+        "many": false,
+        "cs": "UserView[]"
+      },
+      {
+        "name": "Page",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      },
+      {
+        "name": "PageSize",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      },
+      {
+        "name": "TotalCount",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      }
+    ]
+  },
+  "ArrayOfUserView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "UserView",
+        "type": "UserView",
+        "nullable": true,
+        "many": true,
+        "cs": ""
+      }
+    ]
+  },
+  "UserRolesInput": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "UserId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "Roles",
+        "type": "ArrayOfstring",
+        "nullable": true,
+        "many": false,
+        "cs": "string[]"
+      }
+    ]
+  },
+  "VoucherInput": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "VoucherType",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "VoucherType"
+      },
+      {
+        "name": "VoucherDate",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "DateOnly"
+      },
+      {
+        "name": "CurrencyCode",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "ReferenceNumber",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string?"
+      },
+      {
+        "name": "Description",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string?"
+      },
+      {
+        "name": "Entries",
+        "type": "ArrayOfEntryData",
+        "nullable": true,
+        "many": false,
+        "cs": "EntryData[]"
+      }
+    ]
+  },
+  "ArrayOfEntryData": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "EntryData",
+        "type": "EntryData",
+        "nullable": true,
+        "many": true,
+        "cs": ""
+      }
+    ]
+  },
+  "EntryData": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "AccountId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "DebitAmount",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "CreditAmount",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "Description",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string?"
+      },
+      {
+        "name": "ReferenceNumber",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string?"
+      }
+    ]
+  },
+  "VoucherView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Id",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "OrganizationId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "VoucherNumber",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "VoucherType",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "VoucherType"
+      },
+      {
+        "name": "VoucherDate",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "DateOnly"
+      },
+      {
+        "name": "ReferenceNumber",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "Description",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "Status",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "VoucherStatus"
+      },
+      {
+        "name": "TotalDebit",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "TotalCredit",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "CurrencyCode",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "CreatedAt",
+        "type": "dateTime",
+        "nullable": false,
+        "many": false,
+        "cs": "DateTime"
+      },
+      {
+        "name": "CreatedBy",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "UpdatedAt",
+        "type": "dateTime",
+        "nullable": true,
+        "many": false,
+        "cs": "DateTime?"
+      },
+      {
+        "name": "UpdatedBy",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid?"
+      },
+      {
+        "name": "ApprovedAt",
+        "type": "dateTime",
+        "nullable": true,
+        "many": false,
+        "cs": "DateTime?"
+      },
+      {
+        "name": "ApprovedBy",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid?"
+      },
+      {
+        "name": "PostedAt",
+        "type": "dateTime",
+        "nullable": true,
+        "many": false,
+        "cs": "DateTime?"
+      },
+      {
+        "name": "PostedBy",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid?"
+      },
+      {
+        "name": "ReversalOfVoucherId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid?"
+      },
+      {
+        "name": "ConcurrencyVersion",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "Entries",
+        "type": "ArrayOfEntryView",
+        "nullable": true,
+        "many": false,
+        "cs": "EntryView[]"
+      }
+    ]
+  },
+  "ArrayOfEntryView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "EntryView",
+        "type": "EntryView",
+        "nullable": true,
+        "many": true,
+        "cs": ""
+      }
+    ]
+  },
+  "EntryView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Id",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "AccountId",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "DebitAmount",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "CreditAmount",
+        "type": "decimal",
+        "nullable": false,
+        "many": false,
+        "cs": "decimal"
+      },
+      {
+        "name": "Description",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      },
+      {
+        "name": "ReferenceNumber",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string"
+      }
+    ]
+  },
+  "VoucherFilter": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Page",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      },
+      {
+        "name": "PageSize",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      },
+      {
+        "name": "VoucherType",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "VoucherType?"
+      },
+      {
+        "name": "Status",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "VoucherStatus?"
+      },
+      {
+        "name": "From",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "DateOnly?"
+      },
+      {
+        "name": "To",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "DateOnly?"
+      },
+      {
+        "name": "ReferenceNumber",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "string?"
+      }
+    ]
+  },
+  "PagedVoucherView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Items",
+        "type": "ArrayOfVoucherView",
+        "nullable": true,
+        "many": false,
+        "cs": "VoucherView[]"
+      },
+      {
+        "name": "Page",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      },
+      {
+        "name": "PageSize",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      },
+      {
+        "name": "TotalCount",
+        "type": "int",
+        "nullable": false,
+        "many": false,
+        "cs": "int"
+      }
+    ]
+  },
+  "ArrayOfVoucherView": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "VoucherView",
+        "type": "VoucherView",
+        "nullable": true,
+        "many": true,
+        "cs": ""
+      }
+    ]
+  },
+  "VoucherChange": {
+    "ns": "urn:accounting:types:v1",
+    "fields": [
+      {
+        "name": "Id",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "Version",
+        "type": "string",
+        "nullable": true,
+        "many": false,
+        "cs": "Guid"
+      },
+      {
+        "name": "Voucher",
+        "type": "VoucherInput",
+        "nullable": true,
+        "many": false,
+        "cs": "VoucherInput"
+      }
+    ]
+  }
+}

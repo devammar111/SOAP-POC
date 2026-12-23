@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Body>
+    <s:Fault>
+      <faultcode xmlns:a="urn:accounting:faults:v1">a:FORBIDDEN</faultcode>
+      <faultstring xml:lang="en-US">The caller lacks permission to perform this operation.</faultstring>
+      <detail>
+        <AccountingFault xmlns="urn:accounting:faults:v1" xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+          <ErrorCode>FORBIDDEN</ErrorCode>
+          <Message>The caller lacks permission to perform this operation.</Message>
+          <CorrelationId>example-forbidden</CorrelationId>
+          <ValidationErrors />
+        </AccountingFault>
+      </detail>
+    </s:Fault>
+  </s:Body>
+</s:Envelope>

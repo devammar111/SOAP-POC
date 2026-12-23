@@ -1,0 +1,859 @@
+{
+  "CreateAccount": {
+    "ns": "urn:accounting:accounts:v1",
+    "action": "urn:accounting:accounts:v1/CreateAccount",
+    "endpoint": "/soap/v1/AccountService.svc",
+    "input": "AccountInput",
+    "output": "AccountView",
+    "inputElement": "request",
+    "outputElement": "CreateAccountResult",
+    "permission": "Accounts.Create"
+  },
+  "GetAccountById": {
+    "ns": "urn:accounting:accounts:v1",
+    "action": "urn:accounting:accounts:v1/GetAccountById",
+    "endpoint": "/soap/v1/AccountService.svc",
+    "input": "EntityKey",
+    "output": "AccountView",
+    "inputElement": "request",
+    "outputElement": "GetAccountByIdResult",
+    "permission": "Accounts.Read"
+  },
+  "GetAccounts": {
+    "ns": "urn:accounting:accounts:v1",
+    "action": "urn:accounting:accounts:v1/GetAccounts",
+    "endpoint": "/soap/v1/AccountService.svc",
+    "input": "AccountFilter",
+    "output": "PagedAccountView",
+    "inputElement": "request",
+    "outputElement": "GetAccountsResult",
+    "permission": "Accounts.Read"
+  },
+  "UpdateAccount": {
+    "ns": "urn:accounting:accounts:v1",
+    "action": "urn:accounting:accounts:v1/UpdateAccount",
+    "endpoint": "/soap/v1/AccountService.svc",
+    "input": "AccountChange",
+    "output": "AccountView",
+    "inputElement": "request",
+    "outputElement": "UpdateAccountResult",
+    "permission": "Accounts.Update"
+  },
+  "DeleteAccount": {
+    "ns": "urn:accounting:accounts:v1",
+    "action": "urn:accounting:accounts:v1/DeleteAccount",
+    "endpoint": "/soap/v1/AccountService.svc",
+    "input": "EntityKey",
+    "output": "Acknowledgement",
+    "inputElement": "request",
+    "outputElement": "DeleteAccountResult",
+    "permission": "Accounts.Delete"
+  },
+  "CreateAccountingPeriod": {
+    "ns": "urn:accounting:periods:v1",
+    "action": "urn:accounting:periods:v1/CreateAccountingPeriod",
+    "endpoint": "/soap/v1/AccountingPeriodService.svc",
+    "input": "PeriodInput",
+    "output": "PeriodView",
+    "inputElement": "request",
+    "outputElement": "CreateAccountingPeriodResult",
+    "permission": "AccountingPeriods.Manage"
+  },
+  "GetAccountingPeriodById": {
+    "ns": "urn:accounting:periods:v1",
+    "action": "urn:accounting:periods:v1/GetAccountingPeriodById",
+    "endpoint": "/soap/v1/AccountingPeriodService.svc",
+    "input": "EntityKey",
+    "output": "PeriodView",
+    "inputElement": "request",
+    "outputElement": "GetAccountingPeriodByIdResult",
+    "permission": "AccountingPeriods.Read"
+  },
+  "GetAccountingPeriods": {
+    "ns": "urn:accounting:periods:v1",
+    "action": "urn:accounting:periods:v1/GetAccountingPeriods",
+    "endpoint": "/soap/v1/AccountingPeriodService.svc",
+    "input": "PageInput",
+    "output": "PagedPeriodView",
+    "inputElement": "request",
+    "outputElement": "GetAccountingPeriodsResult",
+    "permission": "AccountingPeriods.Read"
+  },
+  "UpdateAccountingPeriod": {
+    "ns": "urn:accounting:periods:v1",
+    "action": "urn:accounting:periods:v1/UpdateAccountingPeriod",
+    "endpoint": "/soap/v1/AccountingPeriodService.svc",
+    "input": "PeriodChange",
+    "output": "PeriodView",
+    "inputElement": "request",
+    "outputElement": "UpdateAccountingPeriodResult",
+    "permission": "AccountingPeriods.Manage"
+  },
+  "DeleteAccountingPeriod": {
+    "ns": "urn:accounting:periods:v1",
+    "action": "urn:accounting:periods:v1/DeleteAccountingPeriod",
+    "endpoint": "/soap/v1/AccountingPeriodService.svc",
+    "input": "EntityKey",
+    "output": "Acknowledgement",
+    "inputElement": "request",
+    "outputElement": "DeleteAccountingPeriodResult",
+    "permission": "AccountingPeriods.Manage"
+  },
+  "Login": {
+    "ns": "urn:accounting:auth:v1",
+    "action": "urn:accounting:auth:v1/Login",
+    "endpoint": "/soap/v1/AuthService.svc",
+    "input": "LoginInput",
+    "output": "TokenView",
+    "inputElement": "request",
+    "outputElement": "LoginResult",
+    "permission": "Anonymous"
+  },
+  "RefreshToken": {
+    "ns": "urn:accounting:auth:v1",
+    "action": "urn:accounting:auth:v1/RefreshToken",
+    "endpoint": "/soap/v1/AuthService.svc",
+    "input": "RefreshInput",
+    "output": "TokenView",
+    "inputElement": "request",
+    "outputElement": "RefreshTokenResult",
+    "permission": "Anonymous"
+  },
+  "RevokeToken": {
+    "ns": "urn:accounting:auth:v1",
+    "action": "urn:accounting:auth:v1/RevokeToken",
+    "endpoint": "/soap/v1/AuthService.svc",
+    "input": "RefreshInput",
+    "output": "Acknowledgement",
+    "inputElement": "request",
+    "outputElement": "RevokeTokenResult",
+    "permission": "Authenticated"
+  },
+  "ChangePassword": {
+    "ns": "urn:accounting:auth:v1",
+    "action": "urn:accounting:auth:v1/ChangePassword",
+    "endpoint": "/soap/v1/AuthService.svc",
+    "input": "ChangePasswordInput",
+    "output": "Acknowledgement",
+    "inputElement": "request",
+    "outputElement": "ChangePasswordResult",
+    "permission": "Authenticated"
+  },
+  "GetCurrentUser": {
+    "ns": "urn:accounting:auth:v1",
+    "action": "urn:accounting:auth:v1/GetCurrentUser",
+    "endpoint": "/soap/v1/AuthService.svc",
+    "input": "EmptyInput",
+    "output": "UserView",
+    "inputElement": "request",
+    "outputElement": "GetCurrentUserResult",
+    "permission": "Authenticated"
+  },
+  "CreateCustomer": {
+    "ns": "urn:accounting:customers:v1",
+    "action": "urn:accounting:customers:v1/CreateCustomer",
+    "endpoint": "/soap/v1/CustomerService.svc",
+    "input": "PartyInput",
+    "output": "PartyView",
+    "inputElement": "request",
+    "outputElement": "CreateCustomerResult",
+    "permission": "Customers.Manage"
+  },
+  "GetCustomerById": {
+    "ns": "urn:accounting:customers:v1",
+    "action": "urn:accounting:customers:v1/GetCustomerById",
+    "endpoint": "/soap/v1/CustomerService.svc",
+    "input": "EntityKey",
+    "output": "PartyView",
+    "inputElement": "request",
+    "outputElement": "GetCustomerByIdResult",
+    "permission": "Customers.Read"
+  },
+  "GetCustomers": {
+    "ns": "urn:accounting:customers:v1",
+    "action": "urn:accounting:customers:v1/GetCustomers",
+    "endpoint": "/soap/v1/CustomerService.svc",
+    "input": "PageInput",
+    "output": "PagedPartyView",
+    "inputElement": "request",
+    "outputElement": "GetCustomersResult",
+    "permission": "Customers.Read"
+  },
+  "UpdateCustomer": {
+    "ns": "urn:accounting:customers:v1",
+    "action": "urn:accounting:customers:v1/UpdateCustomer",
+    "endpoint": "/soap/v1/CustomerService.svc",
+    "input": "PartyChange",
+    "output": "PartyView",
+    "inputElement": "request",
+    "outputElement": "UpdateCustomerResult",
+    "permission": "Customers.Manage"
+  },
+  "DeleteCustomer": {
+    "ns": "urn:accounting:customers:v1",
+    "action": "urn:accounting:customers:v1/DeleteCustomer",
+    "endpoint": "/soap/v1/CustomerService.svc",
+    "input": "EntityKey",
+    "output": "Acknowledgement",
+    "inputElement": "request",
+    "outputElement": "DeleteCustomerResult",
+    "permission": "Customers.Manage"
+  },
+  "CreateInvoice": {
+    "ns": "urn:accounting:invoices:v1",
+    "action": "urn:accounting:invoices:v1/CreateInvoice",
+    "endpoint": "/soap/v1/InvoiceService.svc",
+    "input": "InvoiceInput",
+    "output": "InvoiceView",
+    "inputElement": "request",
+    "outputElement": "CreateInvoiceResult",
+    "permission": "Invoices.Create"
+  },
+  "GetInvoiceById": {
+    "ns": "urn:accounting:invoices:v1",
+    "action": "urn:accounting:invoices:v1/GetInvoiceById",
+    "endpoint": "/soap/v1/InvoiceService.svc",
+    "input": "EntityKey",
+    "output": "InvoiceView",
+    "inputElement": "request",
+    "outputElement": "GetInvoiceByIdResult",
+    "permission": "Invoices.Read"
+  },
+  "GetInvoices": {
+    "ns": "urn:accounting:invoices:v1",
+    "action": "urn:accounting:invoices:v1/GetInvoices",
+    "endpoint": "/soap/v1/InvoiceService.svc",
+    "input": "InvoiceFilter",
+    "output": "PagedInvoiceView",
+    "inputElement": "request",
+    "outputElement": "GetInvoicesResult",
+    "permission": "Invoices.Read"
+  },
+  "UpdateInvoice": {
+    "ns": "urn:accounting:invoices:v1",
+    "action": "urn:accounting:invoices:v1/UpdateInvoice",
+    "endpoint": "/soap/v1/InvoiceService.svc",
+    "input": "InvoiceChange",
+    "output": "InvoiceView",
+    "inputElement": "request",
+    "outputElement": "UpdateInvoiceResult",
+    "permission": "Invoices.Update"
+  },
+  "DeleteInvoice": {
+    "ns": "urn:accounting:invoices:v1",
+    "action": "urn:accounting:invoices:v1/DeleteInvoice",
+    "endpoint": "/soap/v1/InvoiceService.svc",
+    "input": "VersionKey",
+    "output": "Acknowledgement",
+    "inputElement": "request",
+    "outputElement": "DeleteInvoiceResult",
+    "permission": "Invoices.Delete"
+  },
+  "ApproveInvoice": {
+    "ns": "urn:accounting:invoices:v1",
+    "action": "urn:accounting:invoices:v1/ApproveInvoice",
+    "endpoint": "/soap/v1/InvoiceService.svc",
+    "input": "VersionKey",
+    "output": "InvoiceView",
+    "inputElement": "request",
+    "outputElement": "ApproveInvoiceResult",
+    "permission": "Invoices.Approve"
+  },
+  "IssueInvoice": {
+    "ns": "urn:accounting:invoices:v1",
+    "action": "urn:accounting:invoices:v1/IssueInvoice",
+    "endpoint": "/soap/v1/InvoiceService.svc",
+    "input": "DocumentAction",
+    "output": "InvoiceView",
+    "inputElement": "request",
+    "outputElement": "IssueInvoiceResult",
+    "permission": "Invoices.Issue"
+  },
+  "CancelInvoice": {
+    "ns": "urn:accounting:invoices:v1",
+    "action": "urn:accounting:invoices:v1/CancelInvoice",
+    "endpoint": "/soap/v1/InvoiceService.svc",
+    "input": "DocumentReversal",
+    "output": "InvoiceView",
+    "inputElement": "request",
+    "outputElement": "CancelInvoiceResult",
+    "permission": "Invoices.Cancel"
+  },
+  "GetOutstandingInvoices": {
+    "ns": "urn:accounting:invoices:v1",
+    "action": "urn:accounting:invoices:v1/GetOutstandingInvoices",
+    "endpoint": "/soap/v1/InvoiceService.svc",
+    "input": "InvoiceFilter",
+    "output": "PagedInvoiceView",
+    "inputElement": "request",
+    "outputElement": "GetOutstandingInvoicesResult",
+    "permission": "Invoices.Read"
+  },
+  "GetInvoicesByCustomer": {
+    "ns": "urn:accounting:invoices:v1",
+    "action": "urn:accounting:invoices:v1/GetInvoicesByCustomer",
+    "endpoint": "/soap/v1/InvoiceService.svc",
+    "input": "InvoiceFilter",
+    "output": "PagedInvoiceView",
+    "inputElement": "request",
+    "outputElement": "GetInvoicesByCustomerResult",
+    "permission": "Invoices.Read"
+  },
+  "GetInvoicesBySupplier": {
+    "ns": "urn:accounting:invoices:v1",
+    "action": "urn:accounting:invoices:v1/GetInvoicesBySupplier",
+    "endpoint": "/soap/v1/InvoiceService.svc",
+    "input": "InvoiceFilter",
+    "output": "PagedInvoiceView",
+    "inputElement": "request",
+    "outputElement": "GetInvoicesBySupplierResult",
+    "permission": "Invoices.Read"
+  },
+  "GetLedgerByAccount": {
+    "ns": "urn:accounting:ledger:v1",
+    "action": "urn:accounting:ledger:v1/GetLedgerByAccount",
+    "endpoint": "/soap/v1/LedgerService.svc",
+    "input": "LedgerFilter",
+    "output": "PagedLedgerView",
+    "inputElement": "request",
+    "outputElement": "GetLedgerByAccountResult",
+    "permission": "Ledger.Read",
+    "alternate": "/soap/v1/LedgerService12.svc"
+  },
+  "GetLedgerEntries": {
+    "ns": "urn:accounting:ledger:v1",
+    "action": "urn:accounting:ledger:v1/GetLedgerEntries",
+    "endpoint": "/soap/v1/LedgerService.svc",
+    "input": "LedgerFilter",
+    "output": "PagedLedgerView",
+    "inputElement": "request",
+    "outputElement": "GetLedgerEntriesResult",
+    "permission": "Ledger.Read",
+    "alternate": "/soap/v1/LedgerService12.svc"
+  },
+  "GetAccountBalance": {
+    "ns": "urn:accounting:ledger:v1",
+    "action": "urn:accounting:ledger:v1/GetAccountBalance",
+    "endpoint": "/soap/v1/LedgerService.svc",
+    "input": "BalanceInput",
+    "output": "BalanceView",
+    "inputElement": "request",
+    "outputElement": "GetAccountBalanceResult",
+    "permission": "Ledger.Read",
+    "alternate": "/soap/v1/LedgerService12.svc"
+  },
+  "GetOpeningBalance": {
+    "ns": "urn:accounting:ledger:v1",
+    "action": "urn:accounting:ledger:v1/GetOpeningBalance",
+    "endpoint": "/soap/v1/LedgerService.svc",
+    "input": "BalanceInput",
+    "output": "BalanceView",
+    "inputElement": "request",
+    "outputElement": "GetOpeningBalanceResult",
+    "permission": "Ledger.Read",
+    "alternate": "/soap/v1/LedgerService12.svc"
+  },
+  "GetClosingBalance": {
+    "ns": "urn:accounting:ledger:v1",
+    "action": "urn:accounting:ledger:v1/GetClosingBalance",
+    "endpoint": "/soap/v1/LedgerService.svc",
+    "input": "BalanceInput",
+    "output": "BalanceView",
+    "inputElement": "request",
+    "outputElement": "GetClosingBalanceResult",
+    "permission": "Ledger.Read",
+    "alternate": "/soap/v1/LedgerService12.svc"
+  },
+  "GetTrialBalance": {
+    "ns": "urn:accounting:ledger:v1",
+    "action": "urn:accounting:ledger:v1/GetTrialBalance",
+    "endpoint": "/soap/v1/LedgerService.svc",
+    "input": "DateRange",
+    "output": "TrialView",
+    "inputElement": "request",
+    "outputElement": "GetTrialBalanceResult",
+    "permission": "Ledger.Read",
+    "alternate": "/soap/v1/LedgerService12.svc"
+  },
+  "GetGeneralLedgerReport": {
+    "ns": "urn:accounting:ledger:v1",
+    "action": "urn:accounting:ledger:v1/GetGeneralLedgerReport",
+    "endpoint": "/soap/v1/LedgerService.svc",
+    "input": "LedgerFilter",
+    "output": "GeneralLedgerView",
+    "inputElement": "request",
+    "outputElement": "GetGeneralLedgerReportResult",
+    "permission": "Ledger.Read",
+    "alternate": "/soap/v1/LedgerService12.svc"
+  },
+  "CreateOrganization": {
+    "ns": "urn:accounting:organizations:v1",
+    "action": "urn:accounting:organizations:v1/CreateOrganization",
+    "endpoint": "/soap/v1/OrganizationService.svc",
+    "input": "OrganizationInput",
+    "output": "OrganizationView",
+    "inputElement": "request",
+    "outputElement": "CreateOrganizationResult",
+    "permission": "Organizations.Create"
+  },
+  "GetOrganizationById": {
+    "ns": "urn:accounting:organizations:v1",
+    "action": "urn:accounting:organizations:v1/GetOrganizationById",
+    "endpoint": "/soap/v1/OrganizationService.svc",
+    "input": "EntityKey",
+    "output": "OrganizationView",
+    "inputElement": "request",
+    "outputElement": "GetOrganizationByIdResult",
+    "permission": "Organizations.Manage"
+  },
+  "GetOrganizations": {
+    "ns": "urn:accounting:organizations:v1",
+    "action": "urn:accounting:organizations:v1/GetOrganizations",
+    "endpoint": "/soap/v1/OrganizationService.svc",
+    "input": "PageInput",
+    "output": "PagedOrganizationView",
+    "inputElement": "request",
+    "outputElement": "GetOrganizationsResult",
+    "permission": "Organizations.Manage"
+  },
+  "UpdateOrganization": {
+    "ns": "urn:accounting:organizations:v1",
+    "action": "urn:accounting:organizations:v1/UpdateOrganization",
+    "endpoint": "/soap/v1/OrganizationService.svc",
+    "input": "OrganizationChange",
+    "output": "OrganizationView",
+    "inputElement": "request",
+    "outputElement": "UpdateOrganizationResult",
+    "permission": "Organizations.Manage"
+  },
+  "DeleteOrganization": {
+    "ns": "urn:accounting:organizations:v1",
+    "action": "urn:accounting:organizations:v1/DeleteOrganization",
+    "endpoint": "/soap/v1/OrganizationService.svc",
+    "input": "EntityKey",
+    "output": "Acknowledgement",
+    "inputElement": "request",
+    "outputElement": "DeleteOrganizationResult",
+    "permission": "Organizations.Manage"
+  },
+  "CreateAccountingSettings": {
+    "ns": "urn:accounting:organizations:v1",
+    "action": "urn:accounting:organizations:v1/CreateAccountingSettings",
+    "endpoint": "/soap/v1/OrganizationService.svc",
+    "input": "SettingsInput",
+    "output": "SettingsView",
+    "inputElement": "request",
+    "outputElement": "CreateAccountingSettingsResult",
+    "permission": "Organizations.Manage"
+  },
+  "GetAccountingSettings": {
+    "ns": "urn:accounting:organizations:v1",
+    "action": "urn:accounting:organizations:v1/GetAccountingSettings",
+    "endpoint": "/soap/v1/OrganizationService.svc",
+    "input": "EmptyInput",
+    "output": "SettingsView",
+    "inputElement": "request",
+    "outputElement": "GetAccountingSettingsResult",
+    "permission": "Settings.Read"
+  },
+  "UpdateAccountingSettings": {
+    "ns": "urn:accounting:organizations:v1",
+    "action": "urn:accounting:organizations:v1/UpdateAccountingSettings",
+    "endpoint": "/soap/v1/OrganizationService.svc",
+    "input": "SettingsInput",
+    "output": "SettingsView",
+    "inputElement": "request",
+    "outputElement": "UpdateAccountingSettingsResult",
+    "permission": "Organizations.Manage"
+  },
+  "DeleteAccountingSettings": {
+    "ns": "urn:accounting:organizations:v1",
+    "action": "urn:accounting:organizations:v1/DeleteAccountingSettings",
+    "endpoint": "/soap/v1/OrganizationService.svc",
+    "input": "EmptyInput",
+    "output": "Acknowledgement",
+    "inputElement": "request",
+    "outputElement": "DeleteAccountingSettingsResult",
+    "permission": "Organizations.Manage"
+  },
+  "CreateAccountMapping": {
+    "ns": "urn:accounting:organizations:v1",
+    "action": "urn:accounting:organizations:v1/CreateAccountMapping",
+    "endpoint": "/soap/v1/OrganizationService.svc",
+    "input": "MappingInput",
+    "output": "MappingView",
+    "inputElement": "request",
+    "outputElement": "CreateAccountMappingResult",
+    "permission": "Organizations.Manage"
+  },
+  "GetAccountMapping": {
+    "ns": "urn:accounting:organizations:v1",
+    "action": "urn:accounting:organizations:v1/GetAccountMapping",
+    "endpoint": "/soap/v1/OrganizationService.svc",
+    "input": "MappingKey",
+    "output": "MappingView",
+    "inputElement": "request",
+    "outputElement": "GetAccountMappingResult",
+    "permission": "Settings.Read"
+  },
+  "GetAccountMappings": {
+    "ns": "urn:accounting:organizations:v1",
+    "action": "urn:accounting:organizations:v1/GetAccountMappings",
+    "endpoint": "/soap/v1/OrganizationService.svc",
+    "input": "EmptyInput",
+    "output": "ArrayOfMappingView",
+    "inputElement": "request",
+    "outputElement": "GetAccountMappingsResult",
+    "permission": "Settings.Read"
+  },
+  "UpdateAccountMapping": {
+    "ns": "urn:accounting:organizations:v1",
+    "action": "urn:accounting:organizations:v1/UpdateAccountMapping",
+    "endpoint": "/soap/v1/OrganizationService.svc",
+    "input": "MappingInput",
+    "output": "MappingView",
+    "inputElement": "request",
+    "outputElement": "UpdateAccountMappingResult",
+    "permission": "Organizations.Manage"
+  },
+  "DeleteAccountMapping": {
+    "ns": "urn:accounting:organizations:v1",
+    "action": "urn:accounting:organizations:v1/DeleteAccountMapping",
+    "endpoint": "/soap/v1/OrganizationService.svc",
+    "input": "MappingKey",
+    "output": "Acknowledgement",
+    "inputElement": "request",
+    "outputElement": "DeleteAccountMappingResult",
+    "permission": "Organizations.Manage"
+  },
+  "RecordPayment": {
+    "ns": "urn:accounting:payments:v1",
+    "action": "urn:accounting:payments:v1/RecordPayment",
+    "endpoint": "/soap/v1/PaymentService.svc",
+    "input": "PaymentInput",
+    "output": "PaymentView",
+    "inputElement": "request",
+    "outputElement": "RecordPaymentResult",
+    "permission": "Payments.Create"
+  },
+  "GetPaymentById": {
+    "ns": "urn:accounting:payments:v1",
+    "action": "urn:accounting:payments:v1/GetPaymentById",
+    "endpoint": "/soap/v1/PaymentService.svc",
+    "input": "EntityKey",
+    "output": "PaymentView",
+    "inputElement": "request",
+    "outputElement": "GetPaymentByIdResult",
+    "permission": "Payments.Read"
+  },
+  "GetPayments": {
+    "ns": "urn:accounting:payments:v1",
+    "action": "urn:accounting:payments:v1/GetPayments",
+    "endpoint": "/soap/v1/PaymentService.svc",
+    "input": "PaymentFilter",
+    "output": "PagedPaymentView",
+    "inputElement": "request",
+    "outputElement": "GetPaymentsResult",
+    "permission": "Payments.Read"
+  },
+  "GetPaymentsByInvoice": {
+    "ns": "urn:accounting:payments:v1",
+    "action": "urn:accounting:payments:v1/GetPaymentsByInvoice",
+    "endpoint": "/soap/v1/PaymentService.svc",
+    "input": "PaymentFilter",
+    "output": "PagedPaymentView",
+    "inputElement": "request",
+    "outputElement": "GetPaymentsByInvoiceResult",
+    "permission": "Payments.Read"
+  },
+  "ReversePayment": {
+    "ns": "urn:accounting:payments:v1",
+    "action": "urn:accounting:payments:v1/ReversePayment",
+    "endpoint": "/soap/v1/PaymentService.svc",
+    "input": "PaymentReversal",
+    "output": "PaymentView",
+    "inputElement": "request",
+    "outputElement": "ReversePaymentResult",
+    "permission": "Payments.Reverse"
+  },
+  "GetBalanceSheet": {
+    "ns": "urn:accounting:reports:v1",
+    "action": "urn:accounting:reports:v1/GetBalanceSheet",
+    "endpoint": "/soap/v1/ReportService.svc",
+    "input": "AsOf",
+    "output": "BalanceSheetView",
+    "inputElement": "request",
+    "outputElement": "GetBalanceSheetResult",
+    "permission": "Reports.Read"
+  },
+  "GetProfitAndLoss": {
+    "ns": "urn:accounting:reports:v1",
+    "action": "urn:accounting:reports:v1/GetProfitAndLoss",
+    "endpoint": "/soap/v1/ReportService.svc",
+    "input": "DateRange",
+    "output": "ProfitAndLossView",
+    "inputElement": "request",
+    "outputElement": "GetProfitAndLossResult",
+    "permission": "Reports.Read"
+  },
+  "GetAccountsReceivableAging": {
+    "ns": "urn:accounting:reports:v1",
+    "action": "urn:accounting:reports:v1/GetAccountsReceivableAging",
+    "endpoint": "/soap/v1/ReportService.svc",
+    "input": "AsOf",
+    "output": "AgingView",
+    "inputElement": "request",
+    "outputElement": "GetAccountsReceivableAgingResult",
+    "permission": "Reports.Read"
+  },
+  "GetAccountsPayableAging": {
+    "ns": "urn:accounting:reports:v1",
+    "action": "urn:accounting:reports:v1/GetAccountsPayableAging",
+    "endpoint": "/soap/v1/ReportService.svc",
+    "input": "AsOf",
+    "output": "AgingView",
+    "inputElement": "request",
+    "outputElement": "GetAccountsPayableAgingResult",
+    "permission": "Reports.Read"
+  },
+  "GetCustomerStatement": {
+    "ns": "urn:accounting:reports:v1",
+    "action": "urn:accounting:reports:v1/GetCustomerStatement",
+    "endpoint": "/soap/v1/ReportService.svc",
+    "input": "StatementFilter",
+    "output": "StatementView",
+    "inputElement": "request",
+    "outputElement": "GetCustomerStatementResult",
+    "permission": "Reports.Read"
+  },
+  "GetSupplierStatement": {
+    "ns": "urn:accounting:reports:v1",
+    "action": "urn:accounting:reports:v1/GetSupplierStatement",
+    "endpoint": "/soap/v1/ReportService.svc",
+    "input": "StatementFilter",
+    "output": "StatementView",
+    "inputElement": "request",
+    "outputElement": "GetSupplierStatementResult",
+    "permission": "Reports.Read"
+  },
+  "GetReportTrialBalance": {
+    "ns": "urn:accounting:reports:v1",
+    "action": "urn:accounting:reports:v1/GetReportTrialBalance",
+    "endpoint": "/soap/v1/ReportService.svc",
+    "input": "DateRange",
+    "output": "TrialView",
+    "inputElement": "request",
+    "outputElement": "GetReportTrialBalanceResult",
+    "permission": "Reports.Read"
+  },
+  "GetReportGeneralLedger": {
+    "ns": "urn:accounting:reports:v1",
+    "action": "urn:accounting:reports:v1/GetReportGeneralLedger",
+    "endpoint": "/soap/v1/ReportService.svc",
+    "input": "LedgerFilter",
+    "output": "GeneralLedgerView",
+    "inputElement": "request",
+    "outputElement": "GetReportGeneralLedgerResult",
+    "permission": "Reports.Read"
+  },
+  "CreateSupplier": {
+    "ns": "urn:accounting:suppliers:v1",
+    "action": "urn:accounting:suppliers:v1/CreateSupplier",
+    "endpoint": "/soap/v1/SupplierService.svc",
+    "input": "PartyInput",
+    "output": "PartyView",
+    "inputElement": "request",
+    "outputElement": "CreateSupplierResult",
+    "permission": "Suppliers.Manage"
+  },
+  "GetSupplierById": {
+    "ns": "urn:accounting:suppliers:v1",
+    "action": "urn:accounting:suppliers:v1/GetSupplierById",
+    "endpoint": "/soap/v1/SupplierService.svc",
+    "input": "EntityKey",
+    "output": "PartyView",
+    "inputElement": "request",
+    "outputElement": "GetSupplierByIdResult",
+    "permission": "Suppliers.Read"
+  },
+  "GetSuppliers": {
+    "ns": "urn:accounting:suppliers:v1",
+    "action": "urn:accounting:suppliers:v1/GetSuppliers",
+    "endpoint": "/soap/v1/SupplierService.svc",
+    "input": "PageInput",
+    "output": "PagedPartyView",
+    "inputElement": "request",
+    "outputElement": "GetSuppliersResult",
+    "permission": "Suppliers.Read"
+  },
+  "UpdateSupplier": {
+    "ns": "urn:accounting:suppliers:v1",
+    "action": "urn:accounting:suppliers:v1/UpdateSupplier",
+    "endpoint": "/soap/v1/SupplierService.svc",
+    "input": "PartyChange",
+    "output": "PartyView",
+    "inputElement": "request",
+    "outputElement": "UpdateSupplierResult",
+    "permission": "Suppliers.Manage"
+  },
+  "DeleteSupplier": {
+    "ns": "urn:accounting:suppliers:v1",
+    "action": "urn:accounting:suppliers:v1/DeleteSupplier",
+    "endpoint": "/soap/v1/SupplierService.svc",
+    "input": "EntityKey",
+    "output": "Acknowledgement",
+    "inputElement": "request",
+    "outputElement": "DeleteSupplierResult",
+    "permission": "Suppliers.Manage"
+  },
+  "CreateUser": {
+    "ns": "urn:accounting:users:v1",
+    "action": "urn:accounting:users:v1/CreateUser",
+    "endpoint": "/soap/v1/UserManagementService.svc",
+    "input": "UserInput",
+    "output": "UserView",
+    "inputElement": "request",
+    "outputElement": "CreateUserResult",
+    "permission": "Users.Manage"
+  },
+  "GetUserById": {
+    "ns": "urn:accounting:users:v1",
+    "action": "urn:accounting:users:v1/GetUserById",
+    "endpoint": "/soap/v1/UserManagementService.svc",
+    "input": "EntityKey",
+    "output": "UserView",
+    "inputElement": "request",
+    "outputElement": "GetUserByIdResult",
+    "permission": "Users.Read"
+  },
+  "GetUsers": {
+    "ns": "urn:accounting:users:v1",
+    "action": "urn:accounting:users:v1/GetUsers",
+    "endpoint": "/soap/v1/UserManagementService.svc",
+    "input": "PageInput",
+    "output": "PagedUserView",
+    "inputElement": "request",
+    "outputElement": "GetUsersResult",
+    "permission": "Users.Read"
+  },
+  "SetUserRoles": {
+    "ns": "urn:accounting:users:v1",
+    "action": "urn:accounting:users:v1/SetUserRoles",
+    "endpoint": "/soap/v1/UserManagementService.svc",
+    "input": "UserRolesInput",
+    "output": "UserView",
+    "inputElement": "request",
+    "outputElement": "SetUserRolesResult",
+    "permission": "Users.Manage"
+  },
+  "RemoveUser": {
+    "ns": "urn:accounting:users:v1",
+    "action": "urn:accounting:users:v1/RemoveUser",
+    "endpoint": "/soap/v1/UserManagementService.svc",
+    "input": "EntityKey",
+    "output": "Acknowledgement",
+    "inputElement": "request",
+    "outputElement": "RemoveUserResult",
+    "permission": "Users.Manage"
+  },
+  "CreateVoucher": {
+    "ns": "urn:accounting:vouchers:v1",
+    "action": "urn:accounting:vouchers:v1/CreateVoucher",
+    "endpoint": "/soap/v1/VoucherService.svc",
+    "input": "VoucherInput",
+    "output": "VoucherView",
+    "inputElement": "request",
+    "outputElement": "CreateVoucherResult",
+    "permission": "Vouchers.Create"
+  },
+  "GetVoucherById": {
+    "ns": "urn:accounting:vouchers:v1",
+    "action": "urn:accounting:vouchers:v1/GetVoucherById",
+    "endpoint": "/soap/v1/VoucherService.svc",
+    "input": "EntityKey",
+    "output": "VoucherView",
+    "inputElement": "request",
+    "outputElement": "GetVoucherByIdResult",
+    "permission": "Vouchers.Read"
+  },
+  "GetVouchers": {
+    "ns": "urn:accounting:vouchers:v1",
+    "action": "urn:accounting:vouchers:v1/GetVouchers",
+    "endpoint": "/soap/v1/VoucherService.svc",
+    "input": "VoucherFilter",
+    "output": "PagedVoucherView",
+    "inputElement": "request",
+    "outputElement": "GetVouchersResult",
+    "permission": "Vouchers.Read"
+  },
+  "UpdateVoucher": {
+    "ns": "urn:accounting:vouchers:v1",
+    "action": "urn:accounting:vouchers:v1/UpdateVoucher",
+    "endpoint": "/soap/v1/VoucherService.svc",
+    "input": "VoucherChange",
+    "output": "VoucherView",
+    "inputElement": "request",
+    "outputElement": "UpdateVoucherResult",
+    "permission": "Vouchers.Update"
+  },
+  "DeleteVoucher": {
+    "ns": "urn:accounting:vouchers:v1",
+    "action": "urn:accounting:vouchers:v1/DeleteVoucher",
+    "endpoint": "/soap/v1/VoucherService.svc",
+    "input": "VersionKey",
+    "output": "Acknowledgement",
+    "inputElement": "request",
+    "outputElement": "DeleteVoucherResult",
+    "permission": "Vouchers.Delete"
+  },
+  "SubmitVoucherForApproval": {
+    "ns": "urn:accounting:vouchers:v1",
+    "action": "urn:accounting:vouchers:v1/SubmitVoucherForApproval",
+    "endpoint": "/soap/v1/VoucherService.svc",
+    "input": "VersionKey",
+    "output": "VoucherView",
+    "inputElement": "request",
+    "outputElement": "SubmitVoucherForApprovalResult",
+    "permission": "Vouchers.Update"
+  },
+  "ApproveVoucher": {
+    "ns": "urn:accounting:vouchers:v1",
+    "action": "urn:accounting:vouchers:v1/ApproveVoucher",
+    "endpoint": "/soap/v1/VoucherService.svc",
+    "input": "VersionKey",
+    "output": "VoucherView",
+    "inputElement": "request",
+    "outputElement": "ApproveVoucherResult",
+    "permission": "Vouchers.Approve"
+  },
+  "RejectVoucher": {
+    "ns": "urn:accounting:vouchers:v1",
+    "action": "urn:accounting:vouchers:v1/RejectVoucher",
+    "endpoint": "/soap/v1/VoucherService.svc",
+    "input": "VersionKey",
+    "output": "VoucherView",
+    "inputElement": "request",
+    "outputElement": "RejectVoucherResult",
+    "permission": "Vouchers.Approve"
+  },
+  "PostVoucher": {
+    "ns": "urn:accounting:vouchers:v1",
+    "action": "urn:accounting:vouchers:v1/PostVoucher",
+    "endpoint": "/soap/v1/VoucherService.svc",
+    "input": "DocumentAction",
+    "output": "VoucherView",
+    "inputElement": "request",
+    "outputElement": "PostVoucherResult",
+    "permission": "Vouchers.Post"
+  },
+  "ReverseVoucher": {
+    "ns": "urn:accounting:vouchers:v1",
+    "action": "urn:accounting:vouchers:v1/ReverseVoucher",
+    "endpoint": "/soap/v1/VoucherService.svc",
+    "input": "DocumentReversal",
+    "output": "VoucherView",
+    "inputElement": "request",
+    "outputElement": "ReverseVoucherResult",
+    "permission": "Vouchers.Reverse"
+  }
+}

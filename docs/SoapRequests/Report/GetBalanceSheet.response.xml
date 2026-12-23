@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:m="urn:accounting:reports:v1"
+    xmlns:d="urn:accounting:types:v1" xmlns:i="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:a="http://schemas.microsoft.com/2003/10/Serialization/Arrays">
+  <s:Body>
+    <m:GetBalanceSheetResponse>
+      <m:GetBalanceSheetResult>
+        <d:CurrencyCode>PKR</d:CurrencyCode>
+        <d:AsOfDate>2026-06-30</d:AsOfDate>
+        <d:Assets>1000</d:Assets>
+        <d:Liabilities>0</d:Liabilities>
+        <d:Equity>1000</d:Equity>
+        <d:CurrentAndPriorUnclosedEarnings>0</d:CurrentAndPriorUnclosedEarnings>
+        <d:TotalLiabilitiesAndEquity>1000</d:TotalLiabilitiesAndEquity>
+        <d:Lines>
+          <d:TrialLine>
+            <d:AccountId>22222222-2222-4222-8222-000000000001</d:AccountId>
+            <d:AccountCode>1010</d:AccountCode>
+            <d:AccountName>Cash</d:AccountName>
+            <d:AccountType>Asset</d:AccountType>
+            <d:OpeningBalance>0</d:OpeningBalance>
+            <d:PeriodDebit>1000</d:PeriodDebit>
+            <d:PeriodCredit>0</d:PeriodCredit>
+            <d:ClosingDebit>1000</d:ClosingDebit>
+            <d:ClosingCredit>0</d:ClosingCredit>
+          </d:TrialLine>
+          <d:TrialLine>
+            <d:AccountId>22222222-2222-4222-8222-000000000002</d:AccountId>
+            <d:AccountCode>3100</d:AccountCode>
+            <d:AccountName>Owner Capital</d:AccountName>
+            <d:AccountType>Equity</d:AccountType>
+            <d:OpeningBalance>0</d:OpeningBalance>
+            <d:PeriodDebit>0</d:PeriodDebit>
+            <d:PeriodCredit>1000</d:PeriodCredit>
+            <d:ClosingDebit>0</d:ClosingDebit>
+            <d:ClosingCredit>1000</d:ClosingCredit>
+          </d:TrialLine>
+        </d:Lines>
+      </m:GetBalanceSheetResult>
+    </m:GetBalanceSheetResponse>
+  </s:Body>
+</s:Envelope>
