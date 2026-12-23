@@ -12,3 +12,8 @@ TestResults/
 *.key
 *.binlog
 *.secrets.json
+
+# Local staging and source checkout
+/.uyum-menu-stage/
+/SOAP-POC/
+/SOAP-Prompt.txt
